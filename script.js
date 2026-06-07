@@ -301,25 +301,8 @@
 
         var box     = document.getElementById('nasa-box');
         var loading = document.getElementById('nasa-loading');
-        var url     = 'https://api.nasa.gov/planetary/apod?api_key=' + NASA_API_KEY + '&date=' + FECHA_INICIO;
-
-        fetch(url)
-            .then(function (res) {
-                if (!res.ok) throw new Error('API error ' + res.status);
-                return res.json();
-            })
-            .then(function (data) {
-                if (loading) loading.style.display = 'none';
-                if (data.media_type === 'image') {
-                    renderNASAImage(box, data);
-                } else {
-                    renderNASAFallback(box);
-                }
-            })
-            .catch(function () {
-                if (loading) loading.style.display = 'none';
-                renderNASAFallback(box);
-            });
+        if (loading) loading.style.display = 'none';
+        renderNASAFallback(box);
     }
 
     function renderNASAImage(box, data) {

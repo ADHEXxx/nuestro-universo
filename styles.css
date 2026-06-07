@@ -583,20 +583,16 @@ a { color: inherit; }
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(5, 5, 16, 0.85);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(5, 5, 16, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--transition-m);
-    padding: 0;
-}
-
-@media (min-width: 520px) {
-    .modal-overlay { align-items: center; padding: 1.5rem; }
+    padding: 1rem;
 }
 
 .modal-overlay.open {
@@ -605,35 +601,31 @@ a { color: inherit; }
 }
 
 .modal-card {
-    background: linear-gradient(160deg, #1a1040 0%, #12082a 100%);
-    border: 1px solid rgba(255, 183, 197, 0.22);
-    border-radius: 24px 24px 0 0;
-    padding: 2rem 1.5rem 2.5rem;
-    max-width: 480px;
+    background: linear-gradient(160deg, #1e1248 0%, #12082e 60%, #0d0620 100%);
+    border: 1px solid rgba(255, 183, 197, 0.25);
+    border-radius: 24px;
+    padding: 2.25rem 1.75rem 2.5rem;
+    max-width: 460px;
     width: 100%;
-    max-height: 88vh;
+    max-height: 90vh;
+    min-height: min(520px, 85vh);
     overflow-y: auto;
     position: relative;
-    box-shadow: var(--shadow-card);
-    transform: translateY(30px);
-    transition: transform var(--transition-m);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,183,197,0.08);
+    transform: scale(0.88);
+    opacity: 0;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 0.35s ease;
     -webkit-overflow-scrolling: touch;
-}
-
-@media (min-width: 520px) {
-    .modal-card {
-        border-radius: 24px;
-        max-height: 80vh;
-        transform: scale(0.95);
-    }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .modal-overlay.open .modal-card {
-    transform: translateY(0);
-}
-
-@media (min-width: 520px) {
-    .modal-overlay.open .modal-card { transform: scale(1); }
+    transform: scale(1);
+    opacity: 1;
 }
 
 .modal-close {
@@ -658,8 +650,9 @@ a { color: inherit; }
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 60px;
-    margin-bottom: 0.5rem;
+    min-height: 120px;
+    margin-bottom: 1rem;
+    width: 100%;
 }
 
 .modal-title {
@@ -872,7 +865,958 @@ a { color: inherit; }
     .garden-grid { max-width: 640px; gap: 1.25rem; }
 }
 
+/* ── K-Drama Episode Card ───────────────────────────────── */
+.kdrama-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    text-align: left;
+}
+
+.kdrama-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.kdrama-brand {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--lavender);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.kdrama-ep-badge {
+    background: rgba(212, 187, 255, 0.14);
+    border: 1px solid rgba(212, 187, 255, 0.3);
+    color: var(--lavender);
+    font-size: 0.68rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 99px;
+    font-family: var(--font-title);
+    font-style: italic;
+}
+
+.kdrama-poster {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    border-radius: 12px;
+    overflow: hidden;
+    background:
+        linear-gradient(to top, rgba(5,5,16,0.92) 0%, rgba(5,5,16,0.35) 55%, transparent 100%),
+        url('assets/images/kdrama-poster.jpg') center / cover no-repeat,
+        radial-gradient(ellipse at 35% 65%, #2d1060 0%, #0d0525 100%);
+    display: flex;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.kdrama-poster-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 78% 12%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 44% 58%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(1px 1px at 68% 72%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 22% 78%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1px 1px at 88% 38%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 55% 28%, rgba(212,187,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 8% 52%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1px 1px at 92% 85%, rgba(212,187,255,0.5), transparent),
+        radial-gradient(1px 1px at 35% 10%, rgba(255,255,255,0.5), transparent);
+    animation: twinkle 4.5s ease-in-out infinite alternate;
+    opacity: 0.45;
+}
+
+.kdrama-clapper {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    opacity: 0.72;
+    flex-shrink: 0;
+}
+
+.kdrama-poster-info {
+    position: relative;
+    z-index: 2;
+    padding: 0.6rem 0.9rem;
+    background: linear-gradient(to top, rgba(5, 5, 16, 0.92) 0%, transparent 100%);
+    width: 100%;
+}
+
+.kdrama-poster-title {
+    font-family: var(--font-title);
+    font-size: 0.95rem;
+    font-weight: normal;
+    color: white;
+    line-height: 1.3;
+    margin-bottom: 0.2rem;
+}
+
+.kdrama-poster-sub {
+    font-size: 0.7rem;
+    color: rgba(212, 187, 255, 0.8);
+    letter-spacing: 0.04em;
+}
+
+.kdrama-meta-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0;
+}
+
+.kdrama-meta-list li {
+    font-size: 0.78rem;
+    color: var(--text-pale);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.kdrama-meta-list li span { color: var(--text-pale); }
+
+.kdrama-desc {
+    font-size: 0.82rem;
+    color: var(--text-dimmer);
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.kdrama-prog-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.kdrama-prog-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.kdrama-prog-fill {
+    height: 100%;
+    width: 65%;
+    background: linear-gradient(90deg, var(--lavender), var(--pink));
+    border-radius: 99px;
+    box-shadow: 0 0 8px rgba(212, 187, 255, 0.5);
+    animation: progressPulse 3s ease-in-out infinite;
+}
+
+.kdrama-prog-label {
+    font-size: 0.68rem;
+    color: var(--lavender);
+    white-space: nowrap;
+    font-family: var(--font-title);
+    font-style: italic;
+}
+
+.kdrama-play-btn {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7B4FC4, #4a2a8a);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(212, 187, 255, 0.28);
+    cursor: pointer;
+    transition: transform var(--transition-s), box-shadow var(--transition-s);
+    box-shadow: 0 4px 20px rgba(123, 79, 196, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    touch-action: manipulation;
+    margin-top: 0.25rem;
+    -webkit-tap-highlight-color: transparent;
+}
+.kdrama-play-btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(123,79,196,0.65); }
+.kdrama-play-btn:active { transform: scale(0.97); }
+
+/* ── Scene Player ──────────────────────────────────────── */
+.scene-player {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #05050f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    overflow: hidden;
+}
+
+.scene-player--active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+#scene-stars-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.scene-petals-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.scene-petal {
+    position: absolute;
+    top: -20px;
+    border-radius: 50% 50% 30% 30%;
+    animation: petalFall linear infinite;
+    pointer-events: none;
+}
+
+.scene-ui {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 0 2rem;
+    gap: 2rem;
+    transition: opacity 0.5s ease;
+}
+
+.scene-ep-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: rgba(212, 187, 255, 0.5);
+    text-transform: uppercase;
+    font-family: var(--font-title);
+    text-align: center;
+}
+
+.scene-subtitle-wrap {
+    min-height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 460px;
+    width: 100%;
+}
+
+.scene-subtitle {
+    font-family: var(--font-title);
+    font-size: clamp(1.1rem, 4.8vw, 1.55rem);
+    color: var(--text-light);
+    text-align: center;
+    line-height: 1.7;
+    font-style: italic;
+    text-shadow: 0 2px 24px rgba(212, 187, 255, 0.35);
+    opacity: 0;
+    transition: opacity 0.85s ease;
+}
+
+.scene-sub--visible { opacity: 1; }
+
+.scene-timeline {
+    width: min(320px, 76vw);
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.scene-timeline-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--lavender), var(--pink));
+    border-radius: 99px;
+    box-shadow: 0 0 8px rgba(212, 187, 255, 0.5);
+    transition: width 0.55s linear;
+}
+
+.scene-skip-btn {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 20;
+    padding: 0.5rem 1.1rem;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--text-pale);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background var(--transition-s), color var(--transition-s);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.scene-skip-btn:hover { background: rgba(255,255,255,0.16); color: white; }
+
+.scene-end {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.35rem;
+    padding: 2rem;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.85s ease;
+}
+
+.scene-end--visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.scene-end-stars {
+    font-size: 1rem;
+    letter-spacing: 0.55em;
+    color: var(--lavender);
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.scene-end-badge {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    font-family: var(--font-title);
+    border: 1px solid rgba(212, 187, 255, 0.3);
+    padding: 0.35rem 1.1rem;
+    border-radius: 99px;
+}
+
+.scene-end-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.9rem, 7.5vw, 2.9rem);
+    font-weight: normal;
+    color: var(--text-light);
+    line-height: 1.25;
+    text-shadow: 0 0 35px rgba(212, 187, 255, 0.45);
+}
+
+.scene-end-btn {
+    padding: 1rem 2.6rem;
+    border-radius: 99px;
+    background: linear-gradient(135deg, #7B4FC4, #4a2a8a);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 1px solid rgba(212, 187, 255, 0.25);
+    cursor: pointer;
+    box-shadow: 0 4px 22px rgba(123, 79, 196, 0.45);
+    min-height: 54px;
+    touch-action: manipulation;
+    transition: transform var(--transition-s), box-shadow var(--transition-s);
+    -webkit-tap-highlight-color: transparent;
+}
+.scene-end-btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(123,79,196,0.65); }
+.scene-end-btn:active { transform: scale(0.97); }
+
+/* ── Imagen personalizada en modal ──────────────────────── */
+.modal-photo-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.modal-photo {
+    max-height: 180px;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+    display: block;
+}
+
+.modal-photo-fallback {
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes progressPulse {
+    0%, 100% { opacity: 0.75; }
+    50%       { opacity: 1; }
+}
+
+/* ══════════════════════════════════════════════════════
+   OVERLAY — 32 RAZONES PARA ADMIRARTE
+══════════════════════════════════════════════════════ */
+
+.admiro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 180;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(212,187,255,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(255,183,197,0.07) 0%, transparent 55%),
+        #030310;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s ease;
+    overflow: hidden;
+}
+
+.admiro-overlay--active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Botón cerrar */
+.admiro-close {
+    position: absolute;
+    top: 1.1rem;
+    left: 1.1rem;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--text-pale);
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition-s);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.admiro-close:hover { background: rgba(255,255,255,0.16); }
+
+/* ── Fase Carrusel ─────────────────────────────────────── */
+.admiro-carousel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 4.5rem 1.5rem 2.5rem;
+    gap: 1.4rem;
+    transition: opacity 0.45s ease;
+}
+
+.admiro-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: var(--font-title);
+    opacity: 0.85;
+}
+
+.admiro-note-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+.admiro-note-card {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 183, 197, 0.10) 0%,
+        rgba(212, 187, 255, 0.08) 100%
+    );
+    border: 1px solid rgba(255, 183, 197, 0.20);
+    border-radius: 22px;
+    padding: 2.5rem 1.75rem;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow:
+        0 8px 40px rgba(255, 183, 197, 0.08),
+        0 0 80px rgba(212, 187, 255, 0.05);
+    animation: admiroCardIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes admiroCardIn {
+    from { opacity: 0; transform: scale(0.88) translateY(14px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.admiro-note-num {
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    background: rgba(212, 168, 67, 0.14);
+    border: 1px solid rgba(212, 168, 67, 0.28);
+    border-radius: 99px;
+    padding: 0.2rem 1rem;
+}
+
+.admiro-note-text {
+    font-family: var(--font-title);
+    font-size: clamp(1.45rem, 5.8vw, 2.1rem);
+    color: var(--text-light);
+    line-height: 1.45;
+    font-style: italic;
+    text-shadow: 0 2px 22px rgba(255,183,197,0.22);
+}
+
+/* Controles de navegación */
+.admiro-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    width: 100%;
+    max-width: 360px;
+}
+
+.admiro-nav-btn {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(255, 183, 197, 0.09);
+    border: 1px solid rgba(255, 183, 197, 0.20);
+    color: var(--text-light);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition-s), transform var(--transition-s);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.admiro-nav-btn:hover  { background: rgba(255,183,197,0.20); }
+.admiro-nav-btn:active { transform: scale(0.88); }
+.admiro-nav-btn:disabled { opacity: 0.25; cursor: default; pointer-events: none; }
+
+.admiro-counter-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.admiro-prog-bar {
+    width: 100%;
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.admiro-prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--lavender));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 3.1%;
+}
+
+.admiro-counter {
+    font-size: 0.72rem;
+    color: var(--text-dimmer);
+    font-family: var(--font-title);
+    font-style: italic;
+}
+
+/* Botón hacer florecer */
+.admiro-bloom-wrap {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s ease;
+}
+
+.admiro-bloom-wrap--visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.admiro-bloom-btn {
+    padding: 1rem 2.4rem;
+    border-radius: 99px;
+    background: linear-gradient(135deg, #E8A500 0%, #D4703F 55%, #C45070 100%);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 26px rgba(232, 165, 0, 0.38);
+    min-height: 54px;
+    touch-action: manipulation;
+    transition: transform var(--transition-s), box-shadow var(--transition-s);
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    -webkit-tap-highlight-color: transparent;
+}
+.admiro-bloom-btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(232,165,0,0.52); }
+.admiro-bloom-btn:active { transform: scale(0.96); }
+
+/* Botón en modal de Flor 6 */
+.admiro-open-btn {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255,158,175,0.16), rgba(255,183,197,0.10));
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    border: 1px solid rgba(255, 158, 175, 0.28);
+    cursor: pointer;
+    transition: transform var(--transition-s), box-shadow var(--transition-s);
+    box-shadow: 0 4px 20px rgba(255,158,175,0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    touch-action: manipulation;
+    margin-top: 0.25rem;
+    font-family: var(--font-title);
+    font-style: italic;
+    -webkit-tap-highlight-color: transparent;
+}
+.admiro-open-btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(255,158,175,0.28); }
+.admiro-open-btn:active { transform: scale(0.97); }
+
+/* ── Fase Girasol ──────────────────────────────────────── */
+.admiro-sf {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.75s ease;
+}
+
+.admiro-sf--visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.sf-stage {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    flex: 1;
+    min-height: 200px;
+}
+
+/* Pétalos */
+.sf-petal {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-origin: 50% 100%;
+    border-radius: 50% 50% 30% 30%;
+    background: linear-gradient(180deg, #FFDD57 0%, #E8A500 80%, #D48000 100%);
+    opacity: 0;
+    transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 12px rgba(232, 165, 0, 0.25);
+}
+
+/* Disco central */
+.sf-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 42% 38%, #8B5E3C, #5D2A0A 60%, #3D1500 100%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow:
+        0 4px 30px rgba(61, 21, 0, 0.65),
+        0 0 50px rgba(212, 168, 67, 0.12);
+    z-index: 2;
+}
+.sf-center--visible {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Semillas */
+.sf-seed {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #7A4020, #3D1500);
+    border: 1px solid rgba(212, 168, 67, 0.30);
+    color: rgba(255, 224, 138, 0.9);
+    font-family: var(--font-body);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    line-height: 1;
+    overflow: hidden;
+    transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Título final del girasol */
+.sf-title-wrap {
+    text-align: center;
+    padding: 1.25rem 2rem 2.25rem;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    pointer-events: none;
+}
+.sf-title-wrap--visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.sf-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+    color: var(--text-light);
+    font-weight: normal;
+    margin-bottom: 0.45rem;
+    text-shadow: 0 0 35px rgba(255, 221, 87, 0.28);
+}
+
+.sf-subtitle {
+    font-family: var(--font-title);
+    font-size: clamp(0.85rem, 3.2vw, 0.98rem);
+    color: var(--gold);
+    font-style: italic;
+    opacity: 0.85;
+}
+
 /* Scrollbar styling (webkit) */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 183, 197, 0.3); border-radius: 99px; }
+
+/* ══════════════════════════════════════════════════════
+   GIRASOL CSS — animación de floración
+══════════════════════════════════════════════════════ */
+
+.sf-fl-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+/* Wrapper del girasol */
+.sf-fl-wrapper {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform-origin: bottom center;
+    animation: sf-sway 5s ease-in-out 3.5s infinite;
+}
+
+/* Tallo */
+.sf-fl-stem {
+    width: 2.5vmin;
+    height: 65vmin;
+    background: linear-gradient(to top, #0e3d18, #2db040 40%, #1a6e28);
+    border-radius: 4vmin;
+    transform-origin: bottom center;
+    animation: sf-stem-grow 0.9s 0.05s backwards;
+}
+
+/* Centro de la flor */
+.sf-fl-center {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 5;
+    transform: translateX(-50%);
+    width: 20vmin;
+    height: 20vmin;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #ff9933, #c45500 45%, #3d1500 100%);
+    box-shadow:
+        0 0 18px rgba(255, 130, 0, 0.50),
+        0 0 45px rgba(255, 100, 0, 0.25),
+        inset 0 0 12px rgba(0,0,0,0.35);
+    animation: sf-center-open 2s 0.5s backwards;
+}
+
+/* Pétalos — base compartida */
+.sf-fl-petal {
+    position: absolute;
+    left: 50%;
+    z-index: 3;
+    bottom: 55vmin;
+    width: 7vmin;
+    height: 20vmin;
+    background: radial-gradient(circle at 50% 28%, #ffee55, #ffaa00 55%, #e07000);
+    clip-path: ellipse(50% 50% at 50% 50%);
+    transform-origin: center bottom;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 5px rgba(255, 200, 0, 0.55));
+    animation: sf-petal-open 2s 1s backwards;
+}
+
+.sf-fl-petal-1  { transform: translateX(-50%) rotate(0deg);    animation-duration: 1.5s; }
+.sf-fl-petal-2  { transform: translateX(-50%) rotate(-30deg);  }
+.sf-fl-petal-3  { transform: translateX(-50%) rotate(-60deg);  }
+.sf-fl-petal-4  { transform: translateX(-50%) rotate(-90deg);  }
+.sf-fl-petal-5  { transform: translateX(-50%) rotate(-120deg); }
+.sf-fl-petal-6  { transform: translateX(-50%) rotate(-150deg); }
+.sf-fl-petal-7  { transform: translateX(-50%) rotate(30deg);   }
+.sf-fl-petal-8  { transform: translateX(-50%) rotate(60deg);   }
+.sf-fl-petal-9  { transform: translateX(-50%) rotate(90deg);   }
+.sf-fl-petal-10 { transform: translateX(-50%) rotate(120deg);  }
+.sf-fl-petal-11 { transform: translateX(-50%) rotate(150deg);  }
+.sf-fl-petal-12 { transform: translateX(-50%) rotate(180deg);  }
+
+/* Hojas */
+.sf-fl-leaf {
+    position: absolute;
+    width: 7vmin;
+    height: 17vmin;
+    background: radial-gradient(circle at 40% 38%, #a0f0a0, #2a8a30 48%, #104e1c);
+    border-radius: 10vmin 2vmin 10vmin 2vmin;
+    transform-origin: center bottom;
+    filter: drop-shadow(0 2px 5px rgba(0, 80, 0, 0.45));
+    animation: sf-petal-open 1.8s 0.7s backwards;
+}
+
+.sf-fl-leaf-1 {
+    left: 60%;
+    bottom: 20vmin;
+    transform: translateX(-45%) rotate(80deg);
+}
+.sf-fl-leaf-2 {
+    left: 40%;
+    bottom: 28vmin;
+    transform: translateX(-55%) rotate(-80deg);
+}
+
+/* Luces flotantes cerca de la flor */
+.sf-fl-light {
+    position: absolute;
+    bottom: 65vmin;
+    width: 1vmin;
+    height: 1vmin;
+    border-radius: 50%;
+    filter: blur(0.18vmin);
+    animation: sf-light-rise 4s linear infinite backwards;
+}
+.sf-fl-light:nth-child(odd)  { background: #FFB7C5; }
+.sf-fl-light:nth-child(even) { background: #D4BBFF; }
+
+.sf-fl-light-1 { left: -2vmin;   animation-delay: 1.1s; }
+.sf-fl-light-2 { left:  3.5vmin; animation-delay: 0.4s; }
+.sf-fl-light-3 { left: -6vmin;   animation-delay: 0.2s; }
+.sf-fl-light-4 { left:  7vmin;   animation-delay: 0.8s; }
+.sf-fl-light-5 { left: -1vmin;   animation-delay: 1.7s; }
+.sf-fl-light-6 { left: -5vmin;   animation-delay: 3.1s; }
+.sf-fl-light-7 { left:  3vmin;   animation-delay: 2.2s; }
+.sf-fl-light-8 { left: -7vmin;   animation-delay: 3.7s; }
+
+/* Destellos de fondo (flotan por toda la pantalla) */
+.sf-fl-spark {
+    position: absolute;
+    bottom: 0;
+    width: 0.85vmin;
+    height: 0.85vmin;
+    border-radius: 50%;
+    animation: sf-spark-rise 7s linear infinite backwards;
+    filter: blur(0.12vmin);
+}
+.sf-fl-spark:nth-child(odd)  { background: #FFB7C5; }
+.sf-fl-spark:nth-child(even) { background: #D4BBFF; }
+
+.sf-fl-spark-1  { left:  8%; animation-delay: 0.5s; }
+.sf-fl-spark-2  { left: 16%; animation-delay: 1.2s; }
+.sf-fl-spark-3  { left: 28%; animation-delay: 0.8s; }
+.sf-fl-spark-4  { left: 40%; animation-delay: 2.0s; }
+.sf-fl-spark-5  { left: 52%; animation-delay: 1.5s; }
+.sf-fl-spark-6  { left: 63%; animation-delay: 3.0s; }
+.sf-fl-spark-7  { left: 74%; animation-delay: 2.5s; }
+.sf-fl-spark-8  { left: 84%; animation-delay: 0.3s; }
+.sf-fl-spark-9  { left: 92%; animation-delay: 1.8s; }
+.sf-fl-spark-10 { left:  4%; animation-delay: 4.0s; }
+.sf-fl-spark-11 { left: 47%; animation-delay: 3.5s; }
+.sf-fl-spark-12 { left: 70%; animation-delay: 2.2s; }
+
+/* ── Keyframes girasol ──────────────────────────────── */
+
+/* Balanceo suave continuo */
+@keyframes sf-sway {
+    0%, 100% { transform: rotate(0deg); }
+    20%       { transform: rotate(1.4deg); }
+    55%       { transform: rotate(-1.4deg); }
+    80%       { transform: rotate(0.4deg); }
+}
+
+/* Tallo crece desde abajo */
+@keyframes sf-stem-grow {
+    0% { transform: scaleY(0); opacity: 0; }
+}
+
+/* Centro aparece con escala + rotación */
+@keyframes sf-center-open {
+    0% { opacity: 0; transform: translateX(-50%) scale(0) rotate(-20deg); }
+}
+
+/* Pétalos y hojas se abren desde posición central */
+@keyframes sf-petal-open {
+    0% { transform: translateX(-50%) rotate(0deg); opacity: 0.15; }
+}
+
+/* Luces cerca del girasol */
+@keyframes sf-light-rise {
+    0%   { opacity: 0; transform: translateY(0); }
+    20%  { opacity: 1; transform: translateY(-4vmin)  translateX(-1.5vmin); }
+    55%  { opacity: 1; transform: translateY(-13vmin) translateX( 2vmin); filter: blur(0.2vmin); }
+    80%  { opacity: 0.4; transform: translateY(-22vmin) translateX(-1.5vmin); }
+    100% { opacity: 0; transform: translateY(-30vmin); filter: blur(1vmin); }
+}
+
+/* Destellos de fondo */
+@keyframes sf-spark-rise {
+    0%   { opacity: 0; transform: translateY(0); }
+    12%  { opacity: 0.9; transform: translateY(-8vmin)  translateX(-2vmin); }
+    38%  { opacity: 0.7; transform: translateY(-22vmin) translateX( 2vmin); filter: blur(0.2vmin); }
+    62%  { opacity: 0.4; transform: translateY(-38vmin) translateX(-2vmin); filter: blur(0.3vmin); }
+    82%  { opacity: 0.15; transform: translateY(-52vmin) translateX(1.5vmin); }
+    100% { opacity: 0; transform: translateY(-65vmin); filter: blur(0.9vmin); }
+}
